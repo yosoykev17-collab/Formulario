@@ -1,0 +1,267 @@
+/* --- Reset y Estilos Globales --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #f8fafc, #e0e7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    margin: 20px 0 30px;
+}
+
+span {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+a {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 15px 0;
+}
+
+a.forgot-pass {
+    font-size: 12px;
+}
+
+/* --- Contenedor Principal (Tarjeta) --- */
+.container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden; /* ¡Clave para la animación! */
+    width: 800px;
+    max-width: 100%;
+    min-height: 550px;
+}
+
+/* --- Contenedor de Formularios --- */
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%; /* Ocupan la mitad */
+    transition: all 0.6s ease-in-out;
+}
+
+.form-container form {
+    background: #ffffff;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 50px;
+}
+
+input {
+    background-color: #f3f4f6;
+    border: none;
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: 2px solid #6366f1;
+}
+
+/* --- Botones --- */
+button {
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in, background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus {
+    outline: none;
+}
+
+button.btn-primary {
+    background-color: #6366f1;
+    border: 1px solid #6366f1;
+    color: #FFFFFF;
+}
+
+button.btn-primary:hover {
+    background-color: #4f46e5;
+}
+
+button.btn-ghost {
+    background-color: transparent;
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+}
+
+.social-container {
+    margin: 15px 0;
+}
+
+.social-container a {
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 40px;
+    width: 40px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-container a:hover {
+    background-color: #f3f4f6;
+    color: #6366f1;
+}
+
+/* --- Posición Inicial de Formularios --- */
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2; /* El Sign In está al frente */
+}
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    z-index: 1;
+    opacity: 0; /* El Sign Up está detrás y oculto */
+}
+
+/* --- Contenedor del Overlay (Derecha) --- */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%; /* Se sitúa en la mitad derecha */
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100; /* Siempre encima */
+}
+
+.overlay {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    color: #FFFFFF;
+    position: relative;
+    left: -100%; /* Mueve el fondo para que quepa el panel derecho */
+    height: 100%;
+    width: 200%; /* El doble de ancho para deslizarse */
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 40px;
+    height: 100%;
+    width: 50%; /* Ocupa la mitad del overlay (o sea, 50% del total) */
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel h1 {
+    color: #FFFFFF;
+}
+
+/* Panel derecho (sobre Sign In) */
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+/* Panel izquierdo (sobre Sign Up) */
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+/* --- ANIMACIÓN (Cuando se activa con JS) --- */
+
+/* Clase 'right-panel-active' añadida al .container */
+
+/* 1. Mover el Overlay a la izquierda */
+.container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+/* 2. Mover el fondo del Overlay para mostrar el panel izquierdo */
+.container.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+/* 3. Mostrar el formulario Sign Up y moverlo al frente */
+.container.right-panel-active .sign-up-container {
+    transform: translateX(100%); /* Mueve el Sign Up al espacio del Sign In */
+    opacity: 1;
+    z-index: 5;
+    animation: show 0.6s;
+}
+
+/* 4. Mover el formulario Sign In detrás */
+.container.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 1;
+}
+
+/* 5. Animar los textos del overlay */
+.container.right-panel-active .overlay-right {
+    transform: translateX(20%);
+}
+
+.container.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+/* Animación de "fade" para el formulario que aparece */
+@keyframes show {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
