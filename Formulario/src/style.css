@@ -7,7 +7,7 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(120deg, #f8fafc, #e0e7ff);
+    background: linear-gradient(120deg, #fbf9f9, #fbf9f9);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -89,7 +89,7 @@ input {
 }
 
 input:focus {
-    outline: 2px solid #6366f1;
+    outline: 2px solid #1f22a9;
 }
 
 /* --- Botones --- */
@@ -113,13 +113,13 @@ button:focus {
 }
 
 button.btn-primary {
-    background-color: #6366f1;
-    border: 1px solid #6366f1;
+    background-color: #1f22a9;
+    border: 1px solid #1f22a9;
     color: #FFFFFF;
 }
 
 button.btn-primary:hover {
-    background-color: #4f46e5;
+    background-color: #1f22a9;
 }
 
 button.btn-ghost {
@@ -146,7 +146,7 @@ button.btn-ghost {
 
 .social-container a:hover {
     background-color: #f3f4f6;
-    color: #6366f1;
+    color: #1f22a9;
 }
 
 /* --- Posición Inicial de Formularios --- */
@@ -176,7 +176,7 @@ button.btn-ghost {
 }
 
 .overlay {
-    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    background: linear-gradient(to right, #030570fe, #030570fe);
     color: #FFFFFF;
     position: relative;
     left: -100%; /* Mueve el fondo para que quepa el panel derecho */
@@ -215,10 +215,6 @@ button.btn-ghost {
 .overlay-left {
     transform: translateX(-20%);
 }
-
-/* --- ANIMACIÓN (Cuando se activa con JS) --- */
-
-/* Clase 'right-panel-active' añadida al .container */
 
 /* 1. Mover el Overlay a la izquierda */
 .container.right-panel-active .overlay-container {
